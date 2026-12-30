@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Life, Organized</title>
+<meta name="claude:search" content="A personal life organizer with four sections: a to-do list for work and school, personal goals, a gym and food planner with honest body advice, and a money and business starter board. Each section has a sweet message and an AI helper. Similar to a planner or habit tracker app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff4f6;--card:#fff;--ink:#35203a;--mute:#7b6680;--line:#f0dce2;--c:#5b5bd6;--soft:#ececff;
+--hf:'Bricolage Grotesque',system-ui,sans-serif;--bf:'DM Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1220;--card:#2a1b2e;--ink:#fbeaf1;--mute:#b9a3bf;--line:#44304a}}
+:root[data-theme="dark"]{--bg:#1d1220;--card:#2a1b2e;--ink:#fbeaf1;--mute:#b9a3bf;--line:#44304a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--bf);padding-bottom:84px}
+.sec-do{--c:#5b5bd6;--soft:#e9e9ff}.sec-me{--c:#d6366f;--soft:#ffe3ec}.sec-body{--c:#1f9a6b;--soft:#dbf5e9}.sec-money{--c:#b87908;--soft:#fff0cf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sec-do{--soft:#2d2c55}:root:not([data-theme="light"]) .sec-me{--soft:#4a2237}:root:not([data-theme="light"]) .sec-body{--soft:#1c3b30}:root:not([data-theme="light"]) .sec-money{--soft:#44350f}}
+main{max-width:680px;margin:0 auto;padding:20px 16px}
+.hero{background:var(--soft);border-radius:28px 28px 28px 6px;padding:22px 20px;margin-bottom:18px}
+.hero h1{font:800 30px/1.1 var(--hf);margin:0 0 8px;color:var(--c)}
+.hero p{margin:0;font-size:17px}
+h2{font:700 19px var(--hf);margin:0 0 10px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:8px;align-items:center}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:64px}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;background:var(--c);color:#fff}
+button.ghost{background:var(--soft);color:var(--c)}
+button.x{background:none;color:var(--mute);padding:4px 8px;font-weight:500}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.item{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .t{flex:1;word-break:break-word}
+.done .t{text-decoration:line-through;color:var(--mute)}
+.chk{width:24px;height:24px;border-radius:8px;border:2px solid var(--c);background:none;padding:0;flex:none;color:#fff;font-size:14px;line-height:1}
+.done .chk{background:var(--c)}
+.tag{font-size:12px;font-weight:700;background:var(--soft);color:var(--c);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pills button{background:var(--card);color:var(--mute);border:1.5px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:500}
+.pills button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.day{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.day b{font-family:var(--hf);color:var(--c)}
+.muted{color:var(--mute);font-size:14px}
+.honest{background:var(--soft);border-radius:18px;padding:16px;margin-bottom:14px}
+.honest p{margin:6px 0}
+.ai{border:2px dashed var(--c);border-radius:18px;padding:16px;margin-bottom:14px;background:var(--card)}
+.ans{white-space:pre-wrap;margin-top:12px;background:var(--soft);border-radius:14px;padding:12px 14px}
+.ans:empty{display:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips button{font-size:13px;font-weight:500;padding:5px 12px;border-radius:99px}
+.prog{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--c)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;background:none;color:var(--mute);font-size:12px;font-weight:700;padding:6px 2px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:22px;line-height:1}
+nav button.on{color:var(--c);background:var(--soft)}
+@media (prefers-reduced-motion:no-preference){.hero{animation:pop .5s ease both}@keyframes pop{from{opacity:0;transform:scale(.97)}}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5f1;--card:#fffdfb;--ink:#2b1520;--mute:#8a7078;--line:#eadcd5;--gold:#b8935a;--hf:'Cormorant Garamond',Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b0d14;--card:#26141d;--ink:#f6ebe6;--mute:#b79ca4;--line:#3c2530;--gold:#d2ad78}}
+.sec-do,.sec-me,.sec-body,.sec-money{--c:#7a1f3d;--soft:#f4e6e1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.sec-do,.sec-me,.sec-body,.sec-money){--c:#e8b0bb;--soft:#33202a}}
+body{letter-spacing:.005em}
+main{padding-top:8px}
+.hero{background:none;border-radius:0;padding:30px 0 22px;margin-bottom:22px;border-bottom:1px solid var(--gold)}
+.hero h1{font:600 44px/1.05 var(--hf);color:var(--ink);letter-spacing:-.01em}
+.hero p{font:italic 500 21px/1.35 var(--hf);color:var(--mute);max-width:30ch}
+h2{font:600 24px/1.1 var(--hf);color:var(--ink)}
+.card{border-radius:10px;border:1px solid var(--line);padding:18px;box-shadow:none}
+button{border-radius:8px;letter-spacing:.02em}
+button.ghost{background:none;color:var(--c);border:1px solid var(--gold)}
+.pills button{border-radius:99px;border:1px solid var(--line);background:none}
+.pills button.on{background:var(--c);border-color:var(--c);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button,:root:not([data-theme="light"]) .pills button.on{color:#2b1520}}
+input,textarea,select{border-radius:8px;background:transparent;border:1px solid var(--line)}
+.chk{border-radius:50%;border-color:var(--gold)}
+.done .chk{background:var(--gold);border-color:var(--gold)}
+.tag{background:none;border:1px solid var(--gold);color:var(--mute);font-weight:500}
+.prog{height:3px}
+.prog i{background:var(--gold)}
+.honest{background:var(--soft);border-radius:10px;border-left:3px solid var(--gold)}
+.ai{border:1px solid var(--gold);border-style:solid;border-radius:10px;background:var(--soft)}
+.ai textarea{background:var(--card)}
+.ans{background:var(--card);border-left:3px solid var(--gold);border-radius:6px}
+nav{border-top:1px solid var(--gold);background:var(--card)}
+nav button{background:none!important;border-radius:0;font-weight:500;letter-spacing:.04em}
+nav button.on{color:var(--c);box-shadow:inset 0 2px 0 var(--gold)}
+</style>
+<style>
+.hi svg{width:34px;height:34px;color:var(--gold);margin-right:12px;vertical-align:-5px}
+nav button span svg{width:24px;height:24px;display:block}
+.ex{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.figs{display:flex;gap:4px;color:var(--c);flex:none}
+.figs svg{width:76px;height:76px;background:var(--soft);border-radius:8px}
+summary{list-style:none}
+.how{background:var(--soft);border-radius:10px;padding:10px 14px;margin:0 0 8px;font-size:15px}.how p{margin:4px 0}.how ol{margin:4px 0;padding-left:20px}
+label.muted{display:grid;gap:4px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const SECS=[
+{k:'today',n:'Today',e:'🌸',cls:'sec-do',msgs:['Good to see you. Here is just what matters today.','Small steps, one day at a time. You have this.','Look at everything you are already carrying so well.']},
+{k:'do',n:'Get it done',e:'✅',cls:'sec-do',msgs:['One small thing at a time. You are doing better than you think.','Done is better than perfect, and you are closer than you feel.','Breathe. Pick one task. Start there.']},
+{k:'me',n:'Me',e:'🌷',cls:'sec-me',msgs:['Growing into a softer, stronger you takes time, and you are already doing it.','Being kind to yourself counts as progress too.','The people you love are lucky to have someone who tries this hard.']},
+{k:'body',n:'Body',e:'💪',cls:'sec-body',msgs:['Your body is working for you every day. Let us work for it too.','Strong, fed and rested. That is the whole plan.','Slow and steady builds the body you want.']},
+{k:'money',n:'Money',e:'💰',cls:'sec-money',msgs:['Big businesses start with one small, brave first step.','You do not need a lot to start. You need a plan.','Your idea is worth testing. Let us make it real.']}];
+const _s=p=>`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>${p}</svg>`;
+const IC={today:_s("<circle cx='12' cy='12' r='4'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1'/>"),do:_s("<circle cx='12' cy='12' r='9'/><path d='M8 12.5l3 3 5-6'/>"),me:_s("<path d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'/>"),body:_s("<path d='M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11'/>"),money:_s("<circle cx='12' cy='12' r='9'/><path d='M14.5 9.2c-.5-.8-1.5-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.4-2.5-1.2M12 6.5V8M12 16v1.5'/>")};
+SECS.forEach(s=>s.e=IC[s.k]);
+const ST=[30,10,30,16,30,32,30,24,30,32,30,44,33,55];
+const EX={squat:{n:'Squat',f:[[30,10,30,16,30,32,36,22,43,22,31,44,33,55],[22,24,26,29,20,42,34,32,42,30,35,42,31,55]]},
+bridge:{n:'Glute bridge',f:[[8,52,14,52,30,52,22,53,30,53,40,40,46,54],[8,52,14,52,30,38,22,53,30,53,42,38,46,54]]},
+pushup:{n:'Push-up (knees are fine)',f:[[10,30,15,34,33,42,15,44,15,54,42,46,52,54],[10,44,15,46,33,49,22,50,15,54,42,51,52,54]]},
+plank:{n:'Plank',f:[[10,38,15,42,34,46,15,52,25,53,44,49,53,54]]},
+lunge:{n:'Lunge',f:[ST,[30,18,30,24,30,38,30,31,30,38,42,40,42,55,22,50,14,54]]},
+rdl:{n:'Romanian deadlift',f:[[30,10,30,16,30,32,33,26,33,36,30,44,33,55],[46,28,40,30,20,32,40,40,40,48,22,44,22,55]]},
+crunch:{n:'Crunch',f:[[10,50,14,52,30,52,12,46,10,42,40,40,44,54],[18,34,20,40,30,52,26,38,22,34,40,40,44,54]]},
+kick:{n:'Donkey kick',f:[[8,34,14,36,36,38,14,46,14,54,36,54,44,54],[8,34,14,36,36,38,14,46,14,54,46,38,46,28,36,54,44,54]]},
+press:{n:'Shoulder press',f:[[30,10,30,16,30,32,34,25,32,17,30,44,33,55],[30,10,30,16,30,32,33,8,31,1,30,44,33,55]]},
+curl:{n:'Bicep curl',f:[[30,10,30,16,30,32,31,24,31,34,30,44,33,55],[30,10,30,16,30,32,32,24,37,15,30,44,33,55]]}};
+function fig(p){const q=i=>p[i]+' '+p[i+1];let d=`M${q(2)}L${q(4)}M${q(2)}L${q(6)}L${q(8)}M${q(4)}L${q(10)}L${q(12)}`;if(p.length>14)d+=`M${q(4)}L${q(14)}L${q(16)}`;return `<svg viewBox='0 0 60 60' aria-hidden='true'><path d='M4 57h52' stroke='currentColor' stroke-width='1' opacity='.35' fill='none'/><circle cx='${p[0]}' cy='${p[1]}' r='4.5' fill='currentColor'/><path d='${d}' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>`}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad=p=>p.length>14?p:p.concat(p[10],p[11],p[12],p[13]);
+const dOf=p=>{const q=i=>p[i]+' '+p[i+1];return `M${q(2)}L${q(4)}M${q(2)}L${q(6)}L${q(8)}M${q(4)}L${q(10)}L${q(12)}M${q(4)}L${q(14)}L${q(16)}`};
+function figA(a0,b0){if(a0===b0)return fig(a0);const a=pad(a0),b=pad(b0),T="dur='2s' repeatCount='indefinite' calcMode='spline' keyTimes='0;.5;1' keySplines='.45 0 .55 1;.45 0 .55 1'",an=(n,x,y)=>`<animate attributeName='${n}' ${T} values='${x};${y};${x}'/>`;
+return `<svg viewBox='0 0 60 60' aria-hidden='true'><path d='M4 57h52' stroke='currentColor' stroke-width='1' opacity='.35' fill='none'/><circle r='4.5' fill='currentColor' cx='${a[0]}' cy='${a[1]}'>${an('cx',a[0],b[0])}${an('cy',a[1],b[1])}</circle><path d='${dOf(a)}' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>${an('d',dOf(a),dOf(b))}</path></svg>`}
+let OPEN='',EDITME=false;const V=(r,f)=>r[f]==='Other'?(r[f+'x']||'Other'):r[f];
+const HOW={squat:['Quads, glutes and core','Stand with feet shoulder-width apart;Push your hips back and bend your knees like sitting in a chair;Go down until your thighs are about parallel;Push through your heels to stand','Knees caving in or heels lifting'],
+bridge:['Glutes and hamstrings','Lie on your back, knees bent, feet flat;Push through your heels and lift your hips;Squeeze your glutes at the top for a second;Lower slowly','Arching your lower back instead of squeezing your glutes'],
+pushup:['Chest, shoulders, arms and core','Hands under your shoulders, body in a straight line (knees down is fine);Lower your chest toward the floor;Press back up','Sagging hips or elbows flaring wide'],
+plank:['Core, shoulders and glutes','Elbows under your shoulders, body in a straight line;Squeeze your belly and glutes;Hold and keep breathing','Dropping your hips or lifting them too high'],
+lunge:['Quads, glutes and balance','Step one foot forward;Lower until both knees bend about 90 degrees;Push through the front heel to come back;Switch sides','Leaning forward or letting the front knee collapse in'],
+rdl:['Hamstrings and glutes','Hold weights in front of your thighs, knees slightly bent;Push your hips back, sliding the weights down your legs;Stop at a hamstring stretch;Squeeze your glutes to stand','Rounding your back'],
+crunch:['Abs','Lie on your back with knees bent;Hands by your head, without pulling your neck;Lift your shoulders using your abs;Lower slowly','Yanking your neck forward'],
+kick:['Glutes','On hands and knees with a flat back;Bend one knee and lift that foot toward the ceiling;Squeeze your glute at the top;Lower and repeat, then switch','Arching your lower back or twisting your hips'],
+press:['Shoulders and arms','Hold weights at shoulder height;Press straight up until your arms are almost straight;Lower slowly with control','Arching your back or shrugging your shoulders'],
+curl:['Biceps','Stand tall with weights by your sides;Bend your elbows to lift the weights toward your shoulders;Keep elbows close to your body;Lower slowly','Swinging your body to lift']};
+function howTo(id){const h=HOW[id];return h?`<div class='how'><p><b>Works:</b> ${esc(h[0])}</p><ol>${h[1].split(';').map(s=>`<li>${esc(s.trim())}</li>`).join('')}</ol><p><b>Avoid:</b> ${esc(h[2])}</p></div>`:''}
+function onboard(){const o=(a,v)=>`<option value=''${v?'':' selected'}>Choose...</option>`+a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('')+`<option${v==='Other'?' selected':''}>Other</option>`;const L=(t,i)=>`<label class='muted' style='display:grid;gap:4px;margin-bottom:8px'>${t}${i}</label>`;
+return `<div class='card'><h2>Let's get to know you</h2><p class='muted'>A few quick questions so everything fits you.</p>${L('Your name',`<input id='on' value='${esc(S.me.n)}' maxlength='30'>`)}${L('Main fitness goal',`<select id='oa' data-a='ob'>${o(['Glutes','Abs and core','Full body','Tone and strength'],S.rb.g)}</select><input id='oax' placeholder='Write your own' maxlength='80' value='${esc(S.rb.gx||'')}' style='display:${S.rb.g==='Other'?'block':'none'}'>`)}${L('Fitness level',`<select id='ol' data-a='ob'>${o(['Beginner','Some experience','Advanced'],S.rb.l)}</select><input id='olx' placeholder='Write your own' maxlength='80' value='${esc(S.rb.lx||'')}' style='display:${S.rb.l==='Other'?'block':'none'}'>`)}${L('Anything the helper should know? (your roles, dreams, injuries)',`<textarea id='ox' rows='3' maxlength='300'>${esc(S.me.x)}</textarea>`)}<button data-a='onb'>Save</button></div>`}
+const ACT=()=>' Today is '+new Date().toISOString().slice(0,10)+'. Respond with JSON only, no other text: {"reply":"your friendly answer","actions":[]}. Only add actions when the person clearly asks you to add or change something in the app, otherwise leave actions empty. If they ask to change, adjust or rebuild their workout routine (for example stronger, easier, or a different goal), you MUST include a routine action, and never say you cannot see or change it. Allowed actions: {"type":"addTask","t":"text","g":"Work or School or Personal","d":"YYYY-MM-DD or empty"}, {"type":"doneTask","t":"part of the task text"}, {"type":"addGoal","t":"goal","s":"small step"}, {"type":"addMeal","t":"meal","i":"ingredient, ingredient"}, {"type":"addGrocery","t":"item"}, {"type":"addIdea","t":"idea","c":0}, {"type":"addStep","t":"step"}, {"type":"routine","t":"how to change the workout routine, such as make it stronger"}. In your reply, say what you changed.';
+async function applyActs(arr){const d=[];let rt=null;for(const a of arr.slice(0,8)){if(!a||typeof a!=='object')continue;const t=String(a.t||'').slice(0,120);
+if(a.type==='addTask'&&t){S.tasks.unshift({id:uid(),t,g:['Work','School','Personal'].includes(a.g)?a.g:'Personal',d:/^\d{4}-\d\d-\d\d$/.test(a.d||'')?a.d:'',done:false});d.push('added task "'+t+'"')}
+else if(a.type==='doneTask'&&t){const x=S.tasks.find(x=>!x.done&&x.t.toLowerCase().includes(t.toLowerCase()));if(x){x.done=true;d.push('checked off "'+x.t+'"')}}
+else if(a.type==='addGoal'&&t){S.goals.unshift({id:uid(),t,s:String(a.s||'').slice(0,120),n:0});d.push('added goal "'+t+'"')}
+else if(a.type==='addMeal'&&t){S.meals.unshift({id:uid(),t,i:String(a.i||'').slice(0,200)});d.push('saved meal "'+t+'"')}
+else if(a.type==='addGrocery'&&t){S.groc.push({id:uid(),t,done:false});d.push('added "'+t+'" to groceries')}
+else if(a.type==='addIdea'&&t){S.biz.push({id:uid(),t,c:+a.c||0});d.push('added idea "'+t+'"')}
+else if(a.type==='addStep'&&t){S.steps.push({id:uid(),t,done:false});d.push('added step "'+t+'"')}
+else if(a.type==='routine'&&t)rt=t}
+save();if(rt){S.tab='body';S.bf='Workout';if(await genRoutine(rt))d.push('updated your routine');else render()}else render();return d}
+function builderCard(){const r=S.rb,sel=(f,t,a)=>`<label class='muted'>${t}<select data-a='rb' data-f='${f}' id='rb_${f}'><option value=''${r[f]?'':' selected'}>Choose...</option>${a.map(x=>`<option${x===r[f]?' selected':''}>${x}</option>`).join('')}<option${r[f]==='Other'?' selected':''}>Other</option></select><input data-a='rbx' data-f='${f}' id='rb_${f}x' value='${esc(r[f+'x']||'')}' placeholder='Write your own' maxlength='80' style='display:${r[f]==='Other'?'block':'none'}'></label>`;
+return `<details class='card'${Object.keys(S.routine).length?'':' open'}><summary style='cursor:pointer;font:600 24px var(--hf)'>Build my routine</summary><p class='muted'>Tell me what you want and I will make a week of workouts with pictures.</p><div style='display:grid;gap:8px'>${sel('g','My goal',['Glutes','Abs and core','Full body','Tone and strength'])}${sel('l','My level',['Beginner','Some experience','Advanced'])}${sel('d','Days per week',['2','3','4','5'])}${sel('e','Where I train',['Home, no equipment','Home with dumbbells','Gym'])}</div><label class='muted' style='display:grid;gap:4px;margin-top:8px'>In your own words (optional)<input data-a='rbt' value='${esc(r.o||'')}' placeholder='e.g. tone my arms, sore knees, no jumping' maxlength='160'></label><button data-a='genr' style='margin-top:10px'>Create my routine</button><p class='muted' id='rstat' aria-live='polite'></p></details>`}
+function dayRoutine(){const r=S.routine[S.bt];if(!r)return Object.keys(S.routine).length?`<div class='card'><h2>Rest day</h2><p class='muted' style='margin:0'>Rest is part of the plan. Stretch, walk, and recover.</p></div>`:'';
+return `<div class='card'><h2>${esc(r.t)}</h2>${r.ex.map(e=>{const x=EX[e.id];return `<div class='exw'><div class='ex'><div class='figs'>${RM?fig(x.f[0])+fig(x.f[1]||x.f[0]):figA(x.f[0],x.f[1]||x.f[0])}</div><div><b>${esc(x.n)}</b><br><span class='muted'>${e.sets} sets x ${esc(e.reps)}</span><br>${esc(e.tip)}<br><button class='ghost' data-a='exo' data-v='${S.bt+e.id}' style='margin-top:6px;padding:4px 12px'>${OPEN===S.bt+e.id?'Hide':'How to do it'}</button></div></div>${OPEN===S.bt+e.id?howTo(e.id):''}</div>`}).join('')}</div>`}
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const AIROLE={
+today:'You are a warm, encouraging day planner. Help the person choose what matters most today across tasks, workout, goals and rest, and keep it doable.',
+do:'You are a warm, practical planning helper. Help the person prioritize work, school and personal to-dos, break big tasks into small steps, and pick what to do first.',
+me:'You are a kind, honest coach for personal growth: being a better sister, mom and friend, being less harsh with people, travel dreams. Be gentle but real. Give small concrete actions, not lectures.',
+body:'You are a realistic, honest fitness and food helper. Give safe, evidence-based advice on workouts, simple recipes, abs, glutes and body goals. Be honest that results take months, depend on food, sleep and consistent training, and never push extreme dieting. Suggest seeing a doctor for medical questions.',
+money:'You are a practical, honest small-business helper for someone with very limited starting money. Suggest low-cost food business ideas, how to test them cheaply, pricing basics and first steps. Be realistic about risks, and remind them to check local rules and permits.'};
+const CHIPS={
+today:['Plan my day','What matters most today?','I feel overwhelmed'],
+do:['Help me plan my week','What should I do first today?','Break a big task into steps'],
+me:['Give me a small step to be less rude','Help me be a better sister','Plan a dream trip on a budget'],
+body:['Make my routine stronger','Plan a 3-day beginner workout','Easy high-protein meals on a budget','Honest plan for abs and glutes'],
+money:['Food business ideas with very little money','How do I test my idea cheaply?','Help me price my product']};
+const DEF={tab:'today',me:{n:'',x:''},rb:{g:'',l:'',d:'',e:'',o:''},routine:{},groc:[],calc:{c:'',p:''},last:'',tasks:[],goals:[],plan:{},meals:[],bnote:'',biz:[],capital:0,steps:[],
+bt:'Today',tf:'All',bf:'Workout'};
+let S=load();
+function load(){try{const r=localStorage.getItem('mylife1');if(r)return Object.assign({},DEF,JSON.parse(r))}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+let cloud=null,ct=null;
+function save(){try{localStorage.setItem('mylife1',JSON.stringify(S))}catch(e){}
+if(cloud){clearTimeout(ct);ct=setTimeout(()=>{try{cloud.set(JSON.parse(JSON.stringify(S))).catch(()=>{})}catch(e){}},800)}}
+async function initCloud(){try{const db=await claude.use('db'),us=await claude.use('user');if(!db||!us)return;const id=await us.id();const ref=db.collection('data/users/'+id).doc('state');const snap=await ref.get();if(snap.metadata&&snap.metadata.fromCache)return;
+if(snap.exists){S=Object.assign({},JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(snap.data())));try{localStorage.setItem('mylife1',JSON.stringify(S))}catch(e){}}else{await ref.set(JSON.parse(JSON.stringify(S)))}
+cloud=ref;render()}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const uid=()=>Date.now()+Math.floor(Math.random()*999);
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+
+function hero(sec){const m=sec.msgs[new Date().getDate()%sec.msgs.length];return `<div class="hero"><h1><span class='hi'>${sec.e}</span>${esc(sec.n)}</h1><p>${S.me.n?'Hi '+esc(S.me.n)+'. ':''}${esc(m)}</p></div>`}
+function aiBox(k){return `<div class="ai"><h2>Ask your helper</h2><textarea id="q" rows="2" placeholder="Ask anything about this section..."></textarea><div class="row" style="margin-top:8px"><button data-a="ask">Ask</button></div><div class="chips">${CHIPS[k].map((c,i)=>`<button class="ghost" data-a="chip" data-i="${i}">${esc(c)}</button>`).join('')}</div><div class="ans" id="ans" aria-live="polite"></div></div>`}
+
+function vToday(){const dn=DAYS[(new Date().getDay()+6)%7];const top=S.tasks.filter(t=>!t.done).sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:1).slice(0,3);const gl=S.goals.slice().sort((a,b)=>(a.n||0)-(b.n||0))[0];const wp=(S.plan[dn]||'').trim();
+return `${S.me.n&&!EDITME?'':onboard()}<div class='card'><h2>Top 3 for today</h2>${top.length?top.map(t=>`<div class='item'><button class='chk' data-a='tdone' data-id='${t.id}' aria-label='Mark done'></button><span class='t'>${esc(t.t)}</span><span class='tag'>${esc(t.g)}</span></div>`).join(''):`<p class='muted'>Nothing open. Add a task or enjoy the calm.</p>`}<button class='ghost' data-a='tab' data-v='do' style='margin-top:10px'>Open my tasks</button></div>
+<div class='card'><h2>${dn} workout</h2><p style='white-space:pre-wrap;margin:0 0 10px'>${wp?esc(wp):'Nothing planned yet. Rest day, or plan one.'}</p><button class='ghost' data-a='tab' data-v='body'>Open my plan</button></div>
+<div class='card'><h2>My goal step</h2>${gl?`<p style='margin:0 0 8px'><b>${esc(gl.t)}</b><br><span class='muted'>${esc(gl.s||'Add a small step in Me')}</span></p><button class='ghost' data-a='gplus' data-id='${gl.id}'>I did it today +1</button>`:`<p class='muted'>Add a personal goal to see it here.</p><button class='ghost' data-a='tab' data-v='me'>Add a goal</button>`}</div>
+<div class='card'><h2>Weekly check-in</h2><p class='muted' style='margin:0 0 8px'>${S.last?'Last check-in: '+esc(S.last):'Once a week, look back and plan ahead.'}</p><textarea id='wk' rows='3' placeholder='How did this week go? Any wins or struggles?'></textarea><button data-a='checkin' style='margin-top:8px'>Check in</button> <button class='ghost' data-a='editme' style='margin-top:8px'>Edit my profile</button></div>`}
+function groceryCard(){return `<div class='card'><h2>Grocery list</h2>${S.groc.length?S.groc.map(x=>`<div class='item ${x.done?'done':''}'><button class='chk' data-a='gdone' data-id='${x.id}' aria-label='Toggle'>${x.done?'✓':''}</button><span class='t'>${esc(x.t)}</span></div>`).join('')+`<button class='ghost' data-a='gclear' style='margin-top:10px'>Clear checked</button>`:`<p class='muted'>Save a meal with ingredients, then tap + list.</p>`}</div>`}
+function calcText(){const c=+S.calc.c||0,p=+S.calc.p||0;if(!p)return 'Enter your cost and your price to see your profit.';const pr=p-c;if(pr<=0)return 'Right now each one costs you '+(-pr).toLocaleString()+'. Try a higher price or a lower cost.';const st=S.biz.reduce((a,b)=>a+(+b.c||0),0);return 'Profit per item: '+pr.toLocaleString()+' ('+Math.round(pr/p*100)+'% margin).'+(st?' You break even after selling '+Math.ceil(st/pr)+' items.':'')}
+function calcCard(){return `<div class='card'><h2>Price check</h2><div class='row'><input type='number' min='0' inputmode='decimal' data-a='calc' data-f='c' value='${esc(S.calc.c)}' placeholder='Cost to make one'><input type='number' min='0' inputmode='decimal' data-a='calc' data-f='p' value='${esc(S.calc.p)}' placeholder='Your price'></div><p class='muted' id='calcout' style='margin:10px 0 0'>${calcText()}</p></div>`}
+function vDo(){
+const groups=['Work','School','Personal'];
+const list=S.tasks.filter(t=>S.tf==='All'||t.g===S.tf);
+const open=S.tasks.filter(t=>!t.done).length;
+return `<div class="pills">${['All',...groups].map(g=>`<button class="${S.tf===g?'on':''}" data-a="tf" data-v="${g}">${g}</button>`).join('')}</div>
+<div class="card"><div class="row"><input id="nt" placeholder="What needs doing?" maxlength="120"><select id="ng" style="width:110px">${groups.map(g=>`<option>${g}</option>`).join('')}</select></div>
+<div class="row" style="margin-top:8px"><input id="nd" type="date" aria-label="Due date"><button data-a="addtask">Add</button></div></div>
+<div class="card"><h2>${open} to do</h2>${list.length?list.map(t=>`<div class="item ${t.done?'done':''}"><button class="chk" data-a="tdone" data-id="${t.id}" aria-label="Toggle done">${t.done?'✓':''}</button><span class="t">${esc(t.t)}</span><span class="tag">${esc(t.g)}${t.d?' · '+esc(t.d.slice(5)):''}</span><button class="x" data-a="tdel" data-id="${t.id}" aria-label="Delete">✕</button></div>`).join(''):'<p class="muted">Nothing here yet. Add your first task above.</p>'}</div>`}
+
+function vMe(){
+return `<div class="card"><h2>My goals</h2><div class="row"><input id="ng2" placeholder="e.g. Be a more patient sister" maxlength="120"><button data-a="addgoal">Add</button></div></div>
+${S.goals.length?S.goals.map(g=>`<div class="card"><div class="row"><b style="flex:1">${esc(g.t)}</b><button class="x" data-a="gdel" data-id="${g.id}" aria-label="Delete">✕</button></div>
+<input data-a="gstep" data-id="${g.id}" value="${esc(g.s||'')}" placeholder="My small step this week..." style="margin:8px 0">
+<div class="row"><button class="ghost" data-a="gplus" data-id="${g.id}">I did it today +1</button><span class="muted">${g.n||0} times</span></div>
+<div class="prog"><i style="width:${Math.min(100,(g.n||0)*10)}%"></i></div></div>`).join(''):'<p class="muted">Add goals like being a better mom, traveling, or being less rude. Keep each one kind and specific.</p>'}`}
+
+function vBody(){
+const tabs=['Workout','Food','Honest guide'];
+let b='';
+if(S.bf==='Workout'){
+b=builderCard()+`<div class="pills">${DAYS.map(d=>`<button class="${S.bt===d?'on':''}" data-a="bt" data-v="${d}">${d}</button>`).join('')}</div>
+${dayRoutine()}<div class="card"><h2>${S.bt==='Today'?'Pick a day':esc(S.bt)}</h2><textarea data-a="plan" data-d="${esc(S.bt)}" rows="5" placeholder="Exercises, sets and reps. Or write Rest day.">${esc(S.plan[S.bt]||'')}</textarea></div>
+<div class="card"><h2>Week at a glance</h2>${DAYS.map(d=>`<div class="day"><b>${d}</b><span class="muted">${esc((S.plan[d]||'Rest or empty').split('\n')[0].slice(0,50))}</span></div>`).join('')}</div>`}
+else if(S.bf==='Food'){
+b=`<div class="card"><h2>Food ideas and recipes</h2><input id="nm" placeholder="e.g. Chicken, rice and avocado bowl" maxlength="140"><textarea id="ni" rows="2" placeholder="Ingredients, separated by commas" style="margin-top:8px"></textarea><button data-a="addmeal" style="margin-top:8px">Save meal</button></div>
+<div class="card">${S.meals.length?S.meals.map(m=>`<div class="item"><span class="t">${esc(m.t)}${m.i?'<br><span class="muted">'+esc(m.i)+'</span>':''}</span>${m.i?`<button class='ghost' data-a='togroc' data-id='${m.id}'>+ list</button>`:''}<button class="x" data-a="mdel" data-id="${m.id}" aria-label="Delete">✕</button></div>`).join(''):'<p class="muted">Save meals you want to try. Ask the helper below for ideas.</p>'}</div>${groceryCard()}`}
+else{
+b=`<div class="honest"><h2>Real talk, and you can do this</h2>
+<p><b>Abs:</b> Everyone has them. You see them when body fat is low enough, and that is mostly about food, sleep and time. Core exercises make them stronger, not visible by themselves.</p>
+<p><b>Big glutes:</b> Build them like any muscle. Train them 2 to 3 times a week (hip thrusts, squats, Romanian deadlifts, lunges), add weight or reps slowly, and eat enough protein.</p>
+<p><b>How long:</b> Most people see real change in 3 to 6 months of steady effort, and you will feel stronger sooner. Skipping meals or crash diets backfire, so keep it steady.</p>
+<p><b>Simple basics:</b> lift 3 times a week, walk daily, protein in every meal, sleep 7+ hours.</p></div>
+<div class="card"><h2>My body goal</h2><textarea data-a="bnote" rows="4" placeholder="Describe the body and energy you want, and why.">${esc(S.bnote)}</textarea></div>`}
+return `<div class="pills">${tabs.map(t=>`<button class="${S.bf===t?'on':''}" data-a="bf" data-v="${t}">${t}</button>`).join('')}</div>${b}`}
+
+function vMoney(){
+const total=S.biz.reduce((a,b)=>a+(+b.c||0),0);
+const left=(+S.capital||0)-total;
+const dn=S.steps.filter(s=>s.done).length;
+return `<div class="card"><h2>My starting money</h2><input id="cap" type="number" min="0" inputmode="decimal" value="${S.capital||''}" placeholder="How much can I put in?" data-a="cap">
+<p class="muted" style="margin:8px 0 0">Planned startup costs: <b>${total.toLocaleString()}</b>${S.capital?` · Left: <b>${left.toLocaleString()}</b>`:''}</p></div>
+<div class="card"><h2>Business ideas</h2><div class="row"><input id="bi" placeholder="Idea, e.g. empanada delivery" maxlength="100"><input id="bc" type="number" min="0" inputmode="decimal" placeholder="Start cost" style="width:110px"></div><button data-a="addbiz" style="margin-top:8px">Add idea</button>
+${S.biz.map(b=>`<div class="item"><span class="t">${esc(b.t)}</span><span class="tag">${(+b.c||0).toLocaleString()}</span><button class="x" data-a="bdel" data-id="${b.id}" aria-label="Delete">✕</button></div>`).join('')}</div>
+${calcCard()}<div class="card"><h2>Launch steps (${dn}/${S.steps.length})</h2><div class="prog" style="margin:0 0 6px"><i style="width:${S.steps.length?dn/S.steps.length*100:0}%"></i></div>
+${S.steps.map(s=>`<div class="item ${s.done?'done':''}"><button class="chk" data-a="sdone" data-id="${s.id}" aria-label="Toggle step">${s.done?'✓':''}</button><span class="t">${esc(s.t)}</span><button class="x" data-a="sdel" data-id="${s.id}" aria-label="Delete">✕</button></div>`).join('')}
+<div class="row" style="margin-top:8px"><input id="ns" placeholder="Add a step" maxlength="120"><button class="ghost" data-a="addstep">Add</button></div></div>`}
+
+function render(){
+const sec=SECS.find(s=>s.k===S.tab);
+const v={today:vToday,do:vDo,me:vMe,body:vBody,money:vMoney}[sec.k]();
+const act=document.activeElement,keep=act&&act.id;
+app.className=sec.cls;document.body.className=sec.cls;
+app.innerHTML=hero(sec)+v+aiBox(sec.k)+`<p class='muted' style='text-align:center'>${cloud?'Synced across your devices':'Saved on this device'}</p>`;
+nav.innerHTML=SECS.map(s=>`<button class="${s.cls} ${s.k===S.tab?'on':''}" data-a="tab" data-v="${s.k}"><span>${s.e}</span>${esc(s.n)}</button>`).join('');
+if(keep){const e=document.getElementById(keep);if(e)e.focus()}}
+
+let busy=false;
+async function genRoutine(note){if(busy)return false;const st=document.getElementById('rstat')||{};busy=true;st.textContent='Building your routine...';const r=S.rb;if(!(r.g&&r.l&&r.d&&r.e)&&!note){busy=false;st.textContent='Please choose your goal, level, days and where you train first.';return false}const lib=Object.keys(EX).map(k=>k+' ('+EX[k].n+')').join(', ');
+const pr='You are a warm, encouraging personal trainer. Build a weekly routine. Goal: '+V(r,'g')+'. Level: '+V(r,'l')+'. Training days per week: '+V(r,'d')+'. Where: '+V(r,'e')+'. In their own words: '+(r.o||'none')+'. If their goal is Other, follow their own words and pick the closest exercises.'+(note?' Their current routine is '+JSON.stringify(S.routine)+'. Change it this way: '+note+'.':'')+' Use ONLY these exercise ids: '+lib+'. Use Mon to Sun as keys, include only training days, spread rest days sensibly, 4 to 5 exercises per day. Reply with JSON only, no other text, in this shape: {"Mon":{"t":"Glute day","ex":[{"id":"squat","sets":3,"reps":"12","tip":"short friendly cue, max 10 words"}]}}';
+try{const sample=await claude.use('sample');if(!sample)throw 0;const res=await sample(pr,{cache:false});const o=JSON.parse(res.text.match(/\{[\s\S]*\}/)[0]);const rt={};
+DAYS.forEach(d=>{const x=o[d];S.plan[d]='Rest day';if(x&&Array.isArray(x.ex)){const ex=x.ex.filter(e=>EX[e.id]).map(e=>({id:e.id,sets:+e.sets||3,reps:String(e.reps||'10').slice(0,12),tip:String(e.tip||'').slice(0,80)}));if(ex.length){rt[d]={t:String(x.t||'Workout').slice(0,40),ex};S.plan[d]=rt[d].t+'\n'+ex.map(e=>EX[e.id].n+' '+e.sets+' x '+e.reps).join('\n')}}});
+if(!Object.keys(rt).length)throw 0;S.routine=rt;save();busy=false;render();return true}catch(e){busy=false;const s2=document.getElementById('rstat');if(s2)s2.textContent='That did not work. Please tap Create my routine again.';return false}}
+async function ask(text){
+const out=document.getElementById('ans');if(!text.trim()||busy)return;
+busy=true;out.textContent='Thinking...';
+let ctx='';
+if(S.tab==='today')ctx='Open tasks: '+S.tasks.filter(t=>!t.done).map(t=>t.t).join('; ')+'. Goals: '+S.goals.map(g=>g.t).join('; ')+'. Workouts this week: '+DAYS.map(d=>d+': '+(S.plan[d]||'nothing').split('\n')[0]).join('; ');
+if(S.tab==='do')ctx='Their open tasks: '+S.tasks.filter(t=>!t.done).map(t=>t.g+': '+t.t).join('; ');
+if(S.tab==='me')ctx='Their goals: '+S.goals.map(g=>g.t).join('; ');
+if(S.tab==='body')ctx='Their body goal note: '+S.bnote+'. Their routine settings: goal '+S.rb.g+', level '+S.rb.l+', '+S.rb.d+' days a week, '+S.rb.e+'. Their current weekly workout routine: '+(Object.keys(S.routine).length?JSON.stringify(S.routine):'none yet')+'. Saved meals: '+S.meals.map(m=>m.t).join('; ');
+if(S.tab==='money')ctx='Starting money: '+S.capital+'. Ideas: '+S.biz.map(b=>b.t).join('; ');
+const prompt=AIROLE[S.tab]+(S.me.n?' Their name is '+S.me.n+'.':'')+(S.me.x?' What they told you about themselves: '+S.me.x+'.':'')+' Use plain, friendly, jargon-free language. Keep it under 150 words. Be honest but always encouraging, like a best friend who believes in them. Never say something is impossible, unlikely or not going to happen. Instead say what it really takes, give a realistic timeline, and celebrate what they are already doing. End with one small first step they can do today and a short push like you can do this. Use short lines, no markdown symbols.\n\n'+ctx+'\n\nTheir question: '+text;
+try{const sample=await claude.use('sample');
+if(!sample){out.textContent='The helper is not available here right now.';busy=false;return}
+const res=await sample(prompt+ACT(),{cache:false});let o=null;try{o=JSON.parse(res.text.match(/\{[\s\S]*\}/)[0])}catch(e){}
+let msg=o&&typeof o.reply==='string'?o.reply:res.text;busy=false;
+const done=o&&Array.isArray(o.actions)?await applyActs(o.actions):[];
+if(done.length)msg+='\n\nDone: '+done.join('; ');
+const o2=document.getElementById('ans');if(o2)o2.textContent=msg}
+catch(e){out.textContent=(e&&e.code==='not_granted')?'The helper needs your OK to answer. Tap Ask again and allow it.':'Could not get an answer. Try again in a moment.'}
+busy=false}
+
+document.addEventListener('click',e=>{
+const b=e.target.closest('[data-a]');if(!b)return;
+const a=b.dataset.a,id=+b.dataset.id,v=b.dataset.v,g=id=>document.getElementById(id);
+if(['plan','bnote','gstep','cap','calc'].includes(a))return;
+if(a==='tab'){S.tab=v;scrollTo(0,0)}
+else if(a==='tf')S.tf=v;
+else if(a==='bf')S.bf=v;
+else if(a==='bt')S.bt=v;
+else if(a==='ask'){ask(g('q').value);return}
+else if(a==='chip'){const q=CHIPS[S.tab][+b.dataset.i];g('q').value=q;ask(q);return}
+else if(a==='addtask'){const t=g('nt').value.trim();if(!t)return;S.tasks.unshift({id:uid(),t,g:g('ng').value,d:g('nd').value,done:false})}
+else if(a==='tdone'){const t=S.tasks.find(x=>x.id===id);t.done=!t.done}
+else if(a==='tdel')S.tasks=S.tasks.filter(x=>x.id!==id);
+else if(a==='addgoal'){const t=g('ng2').value.trim();if(!t)return;S.goals.unshift({id:uid(),t,s:'',n:0})}
+else if(a==='gplus'){const x=S.goals.find(x=>x.id===id);x.n=(x.n||0)+1}
+else if(a==='gdel')S.goals=S.goals.filter(x=>x.id!==id);
+else if(a==='addmeal'){const t=g('nm').value.trim();if(!t)return;S.meals.unshift({id:uid(),t,i:g('ni').value.trim()})}
+else if(a==='togroc'){const m=S.meals.find(x=>x.id===id);(m.i||'').split(/[,\n]/).map(s=>s.trim()).filter(Boolean).forEach(s=>{if(!S.groc.some(x=>x.t.toLowerCase()===s.toLowerCase()))S.groc.push({id:uid(),t:s,done:false})})}
+else if(a==='gdone'){const x=S.groc.find(x=>x.id===id);x.done=!x.done}
+else if(a==='gclear')S.groc=S.groc.filter(x=>!x.done);
+else if(a==='genr'){genRoutine();return}
+else if(a==='exo'){OPEN=OPEN===v?'':v}
+else if(a==='editme')EDITME=true;
+else if(a==='onb'){const n=g('on').value.trim();if(!n)return;S.me={n:n.slice(0,30),x:g('ox').value.trim().slice(0,300)};S.rb.g=g('oa').value;S.rb.l=g('ol').value;S.rb.gx=g('oax').value.trim().slice(0,80);S.rb.lx=g('olx').value.trim().slice(0,80);EDITME=false}
+else if(a==='checkin'){S.last=new Date().toISOString().slice(0,10);const w=g('wk').value;save();render();ask('Weekly check-in. My note: '+(w||'none')+'. Tasks done: '+S.tasks.filter(t=>t.done).length+', still open: '+S.tasks.filter(t=>!t.done).length+'. Goal check-ins so far: '+S.goals.reduce((a,x)=>a+(x.n||0),0)+'. Please celebrate my wins, ask me one gentle reflection question, and suggest my top 3 focus items for next week.');const an=document.getElementById('ans');if(an)an.scrollIntoView({block:'center'});return}
+else if(a==='mdel')S.meals=S.meals.filter(x=>x.id!==id);
+else if(a==='addbiz'){const t=g('bi').value.trim();if(!t)return;S.biz.push({id:uid(),t,c:+g('bc').value||0})}
+else if(a==='bdel')S.biz=S.biz.filter(x=>x.id!==id);
+else if(a==='sdone'){const s=S.steps.find(x=>x.id===id);s.done=!s.done}
+else if(a==='sdel')S.steps=S.steps.filter(x=>x.id!==id);
+else if(a==='addstep'){const t=g('ns').value.trim();if(!t)return;S.steps.push({id:uid(),t,done:false})}
+else return;
+save();render()});
+
+document.addEventListener('input',e=>{
+const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a==='plan')S.plan[b.dataset.d]=b.value;
+else if(a==='bnote')S.bnote=b.value;
+else if(a==='gstep'){const x=S.goals.find(x=>x.id===+b.dataset.id);if(x)x.s=b.value}
+else if(a==='cap')S.capital=+b.value||0;
+else if(a==='rbt')S.rb.o=b.value;
+else if(a==='rbx')S.rb[b.dataset.f+'x']=b.value;
+else if(a==='calc'){S.calc[b.dataset.f]=b.value;const o=document.getElementById('calcout');if(o)o.textContent=calcText()}
+else return;
+save()});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.a==='cap')render();if(d.a==='rb'){S.rb[d.f]=e.target.value;const x=document.getElementById('rb_'+d.f+'x');if(x)x.style.display=e.target.value==='Other'?'block':'none';save()}if(d.a==='ob'){const x=document.getElementById(e.target.id+'x');if(x)x.style.display=e.target.value==='Other'?'block':'none'}});
+if(S.bt==='Today')S.bt=DAYS[(new Date().getDay()+6)%7];
+render();
+initCloud();
+</script>
+</body>
+</html>
